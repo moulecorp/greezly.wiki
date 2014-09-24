@@ -19,6 +19,9 @@ Cons:
 3. Copy the generated `.deb` packages located in the parent directory on the target server
 3. Install the generated packages: `dpkg -i *.deb`
 
+# History
+The grsecurity patches always apply against a stable version of the Linux kernel. No incremental patche is provided. In Greezly we made some scripts to only apply what's new in the grsecurity patches, allowing to have a clear history of what's going on.
+
 # Maintain a package
 Greezly was created to maintain a kernel package in a custom Debian repository. Some scripts added to the Linux sources help with the workflow.
 
