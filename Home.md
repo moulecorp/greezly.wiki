@@ -15,7 +15,7 @@ Cons:
 
 # Using a Greezly kernel on a Debian or a Debian-based distribution
 1. Download the source code: `git clone git@github.com:moulecorp/greezly.git`
-2. Build an image: `make ROOTCMD=fakeroot greezly-deb`
+2. Build an image: `make greezly-deb`
 3. Copy the generated `.deb` packages located in the parent directory on the target server
 3. Install the generated packages: `dpkg -i *.deb`
 
@@ -35,4 +35,4 @@ Greezly was created to maintain a kernel package in a custom Debian repository. 
 
 ## Build an image for the repository:
 1. Tag the release: `git tag greezly-v<tag_number>`
-2. Build an image: `make ROOTCMD=fakeroot CHANGELOG=<prepended_changelog> MAINTAINER="name <mail>" URGENCY=<low|medium|high> greezly-deb`
+2. Build an image: `make CHANGELOG=<prepended_changelog> MAINTAINER="name <mail>" URGENCY=<low|medium|high> greezly-deb`
