@@ -33,6 +33,6 @@ Greezly was created to maintain a kernel package in a custom Debian repository. 
 1. Fetch Linux stable: `git fetch linux-stable`
 2. Download and apply the latest stable grsecurity patch available: `./script/greezly/pull.sh`
 
-## Build an image for the repository:
+## Build an image for the repository
 1. Tag the release: `git tag greezly-v<tag_number>`
 2. Build an image: `make CHANGELOG=<prepended_changelog> MAINTAINER="name <mail>" URGENCY=<low|medium|high> greezly-deb`
