@@ -13,11 +13,14 @@ Pros:
 Cons:
 * No verification of the grsecurity patch signature by yourself (yet)
 
+Greezly embed a default configuration for x86_64 machines.
+
 # Using a Greezly kernel on a Debian or a Debian-based distribution
 1. Download the source code: `git clone git@github.com:moulecorp/greezly.git`
-2. Build an image: `make greezly-deb`
-3. Copy the generated `.deb` packages located in the parent directory on the target server
-3. Install the generated packages: `dpkg -i *.deb`
+2. Setup the default Greezly configuration: `make x86_64_greezly_defconfig`
+3. Build an image: `make greezly-deb`
+4. Copy the generated `.deb` packages located in the parent directory on the target server
+5. Install the generated packages: `dpkg -i *.deb`
 
 # History
 The grsecurity patches always apply against a stable version of the Linux kernel. No incremental patche is provided. In Greezly we made some scripts to only apply what's new in the grsecurity patches, allowing to have a clear history of what's going on.
@@ -35,4 +38,5 @@ Greezly was created to maintain a kernel package in a custom Debian repository. 
 
 ## Build an image for the repository
 1. Tag the release: `git tag greezly-v<tag_number>`
-2. Build an image: `make CHANGELOG=<prepended_changelog> MAINTAINER="name <mail>" URGENCY=<low|medium|high> greezly-deb`
+2. Setup the default Greezly configuration: `make x86_64_greezly_defconfig`
+3. Build an image: `make CHANGELOG=<prepended_changelog> MAINTAINER="name <mail>" URGENCY=<low|medium|high> greezly-deb`
