@@ -4,14 +4,11 @@
 
 So, why using this repository instead of downloading the source archive and applying the grsecurity patch?
 
-Pros:
 * History between the grsecurity patches
 * Full history between the stable Linux releases
 * One default configuration for server usage
 * Some scripts to facilitate the kernel installation (PaX flags, group creation)
-
-Cons:
-* No verification of the grsecurity patch signature by yourself (yet)
+* Verification that Greezly matches the grsecurity patch
 
 Greezly embed a default configuration for x86_64 machines.
 
@@ -25,6 +22,9 @@ Greezly embed a default configuration for x86_64 machines.
 # History
 The grsecurity patches always apply against a stable version of the Linux kernel. No incremental patch is provided. In Greezly we made some scripts to only apply what's new in the grsecurity patches, allowing to have a clear history of what's going on.
 
+# Verify Greezly sources matches the upstream grsecurity patch
+`make greezly-verify`
+
 # Maintain a package
 Greezly was created to maintain a kernel package in a custom Debian repository. Some scripts added to the Linux sources help with the workflow.
 
@@ -33,8 +33,7 @@ Greezly was created to maintain a kernel package in a custom Debian repository. 
 2. Add a remote to fetch Linux stable updates: `git remote add linux-stable git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git`
 
 ## Update Greezly
-1. Fetch Linux stable: `git fetch linux-stable`
-2. Download and apply the latest stable grsecurity patch available: `./scripts/greezly/pull.sh`
+`make greezly-pull`
 
 ## Build an image for the repository
 1. Tag the release: `git tag greezly-v<tag_number>`
