@@ -22,7 +22,7 @@ Greezly embed a default configuration for x86_64 machines.
 # History
 The grsecurity patches always apply against a stable version of the Linux kernel. No incremental patch is provided. In Greezly we made some scripts to only apply what's new in the grsecurity patches, allowing to have a clear history of what's going on.
 
-# Verify Greezly sources matches the upstream grsecurity patch
+# Check the Greezly sources matches the upstream grsecurity patch
 `make greezly-verify`
 
 # Maintain a package
