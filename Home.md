@@ -25,6 +25,8 @@ The grsecurity patches always apply against a stable version of the Linux kernel
 # Check the Greezly sources matches the upstream grsecurity patch
 `make greezly-verify`
 
+There is no need to also verify we use the same stable tree because the above command verify the Greezly modifications and the Grsecurity modification are the same (minus our few patches), and apply on the same tree (stable). 
+
 # Maintain a package
 Greezly was created to maintain a kernel package in a custom Debian repository. Some scripts added to the Linux sources help with the workflow.
 
